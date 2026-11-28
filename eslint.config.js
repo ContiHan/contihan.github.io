@@ -19,4 +19,24 @@ module.exports = [
             'prefer-const': 'error',
         },
     },
+    {
+        // Node build script for the CV PDF
+        files: ['cv/build-cv.js'],
+        languageOptions: {
+            ecmaVersion: 2022,
+            sourceType: 'commonjs',
+            globals: {
+                ...globals.node,
+                // used inside page.evaluate() callbacks, which run in the browser
+                document: 'readonly',
+                getComputedStyle: 'readonly',
+            },
+        },
+        rules: {
+            'no-unused-vars': 'error',
+            'no-undef': 'error',
+            'eqeqeq': ['error', 'smart'],
+            'prefer-const': 'error',
+        },
+    },
 ];

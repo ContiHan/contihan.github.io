@@ -507,3 +507,18 @@ test.describe('hero typewriter', () => {
         await ctx.close();
     });
 });
+
+test.describe('CV download', () => {
+    test('the linked CV is a compact one-page PDF', async ({ page, request }) => {
+        await stubGithub(page);
+        await page.goto('/');
+        const href = await page.locator('a.cyber-button', { hasText: 'Download CV' }).getAttribute('href');
+        const res = await request.get('/' + href);
+        expect(res.ok()).toBe(true);
+        const body = await res.body();
+        expect(body.subarray(0, 5).toString()).toBe('%PDF-');
+        // one page object (regex skips the /Pages tree node), small enough to email
+        expect((body.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length).toBe(1);
+        expect(body.length).toBeLessThan(300 * 1024);
+    });
+});

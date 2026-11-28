@@ -36,6 +36,17 @@ npx http-server -p 4173 -c-1
 
 or use the VS Code *Live Server* extension.
 
+### CV
+
+The one-page CV PDF (`assets/cv_daniel_hanak.pdf`) is generated from plain HTML/CSS in [`cv/`](cv/):
+
+```bash
+npm ci
+npm run cv       # renders cv/cv.html → assets/cv_daniel_hanak.pdf, fails if it spills onto a 2nd page
+```
+
+Edit `cv/cv.html`, rebuild, commit both. The build prints the spare space left in each column.
+
 ## Quality gates (CI)
 
 Every push runs lint → smoke tests → Lighthouse budget via GitHub Actions:

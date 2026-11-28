@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Daniel Hanák - CV</title>
+    <!-- Source of assets/cv_daniel_hanak.pdf — rebuild with `npm run cv`.
+         Inter is only needed at build time (it gets embedded in the PDF).
+         Static weights on purpose: Chromium embeds variable fonts as Type 3,
+         which is bigger and less friendly to PDF text extraction (ATS).
+         Copy is deliberately plain and written like a person would type it
+         (hyphens instead of dashes etc.), not polished marketing prose. -->
+    <link rel="stylesheet" href="../node_modules/@fontsource/inter/400.css">
+    <link rel="stylesheet" href="../node_modules/@fontsource/inter/400-italic.css">
+    <link rel="stylesheet" href="../node_modules/@fontsource/inter/500.css">
+    <link rel="stylesheet" href="../node_modules/@fontsource/inter/600.css">
+    <link rel="stylesheet" href="cv.css">
+</head>
+<body>
+    <main class="page">
+        <header class="cv-header">
+            <!-- 380px JPEG (from assets/profile.webp): ~300 dpi at print size and
+                 passed through to the PDF as-is, unlike WebP which gets inflated -->
+            <img src="photo.jpg" alt="Daniel Hanák" class="photo" width="380" height="380">
+            <div class="identity">
+                <h1>Ing. Daniel Hanák</h1>
+                <p class="headline">Senior Software Test Engineer - QA, Performance, Security</p>
+                <p class="contacts">
+                    <a href="mailto:daniel.hanak@outlook.cz">daniel.hanak@outlook.cz</a>
+                    <span class="sep" aria-hidden="true">|</span>
+                    <a href="https://www.linkedin.com/in/daniel-han%C3%A1k-b3405864/">LinkedIn</a>
+                    <span class="sep" aria-hidden="true">|</span>
+                    <a href="https://github.com/ContiHan">GitHub</a>
+                </p>
+            </div>
+        </header>
+
+        <div class="columns">
+            <div class="main-col">
+                <section>
+                    <h2>About me</h2>
+                    <p>Tester with focus on automation, performance and security, but not only that. When a new requirement comes I like to talk the options through with product, agree on what makes sense and then take it to the end on my own. Before IT I spent 12 years in industrial automation programming robots on production lines.</p>
+                    <p>I work agent-first - most of the hands-on work goes through Claude Code and Codex. I only delegate things I understand and can review, when I'm not sure I want evidence and new topics I learn first or ask colleagues. Agents can be wrong, so I check what they do.</p>
+                </section>
+
+                <section>
+                    <h2>Experience</h2>
+                    <article class="job">
+                        <div class="job-head">
+                            <h3>Senior Software Test Engineer</h3>
+                            <span class="dates">09/2022 - now</span>
+                        </div>
+                        <p class="org">Quadient</p>
+                        <ul>
+                            <li>~100 automated regression tests for one large application and 3 microservices (C#, in-house NUnit framework, API tests)</li>
+                            <li>4 performance test suites in k6</li>
+                            <li>Security in QA - dependency and vulnerability scans (.NET, yarn), contact person for external pentests</li>
+                            <li>Test pipelines in Azure DevOps, starting with Pulumi</li>
+                        </ul>
+                    </article>
+                    <article class="job">
+                        <div class="job-head">
+                            <h3>Production Equipment Engineer</h3>
+                            <span class="dates">06/2010 - 08/2022</span>
+                        </div>
+                        <p class="org">Continental Automotive Czech Republic</p>
+                        <ul>
+                            <li>Integration and programming of industrial robots on production lines</li>
+                            <li>New technologies in production, training colleagues</li>
+                        </ul>
+                    </article>
+                </section>
+
+                <section>
+                    <h2>Education</h2>
+                    <div class="job-head">
+                        <h3>Bc. + Ing., Information Management</h3>
+                        <span class="dates">2021 - 2026</span>
+                    </div>
+                    <p class="org">University of Hradec Králové</p>
+                </section>
+
+                <section>
+                    <h2>Projects</h2>
+                    <article class="project">
+                        <h3>Master's thesis <a href="https://theses.cz/id/vc332g/">Read</a></h3>
+                        <p><em>Comparative analysis of economic and financial time series forecasting models</em> - ARIMA vs. N-BEATS vs. Chronos, in Python.</p>
+                    </article>
+                    <article class="project">
+                        <h3>Portfolio website <a href="https://contihan.github.io/">Visit</a></h3>
+                        <p>Vanilla HTML/CSS/JS, Playwright tests and Lighthouse check in CI.</p>
+                    </article>
+                    <article class="project">
+                        <h3>Smart Hallway Lights <a href="https://github.com/ContiHan/SmartHallwayLights">Source</a></h3>
+                        <p>Hallway lights on ESP in C++ with a web interface.</p>
+                    </article>
+                </section>
+            </div>
+
+            <aside class="side-col">
+                <section>
+                    <h2>Skills</h2>
+                    <div class="skill-group">
+                        <h3>Test automation</h3>
+                        <p>C#, .NET, NUnit, API testing, Postman, Swagger, TestRail</p>
+                    </div>
+                    <div class="skill-group">
+                        <h3>Performance</h3>
+                        <p>k6, load and stress tests</p>
+                    </div>
+                    <div class="skill-group">
+                        <h3>Security</h3>
+                        <p>Vulnerability scans, pentest coordination, CVE/CVSS, OWASP ASVS, NIST, NIS2, ISO 27001 basics</p>
+                    </div>
+                    <div class="skill-group">
+                        <h3>AI</h3>
+                        <p>Claude Code, Codex</p>
+                    </div>
+                    <div class="skill-group">
+                        <h3>DevOps</h3>
+                        <p>Azure DevOps, Git, Pulumi (basics)</p>
+                    </div>
+                    <div class="skill-group">
+                        <h3>Data</h3>
+                        <p>Python, time series forecasting</p>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Certifications</h2>
+                    <ul class="certs">
+                        <li><span class="cert-name">Ethical Hacker</span> <span class="cert-meta">Cisco, 06/2025 - <a href="https://www.credly.com/badges/f17ca61c-3f41-4350-be8c-f7edded62f0d">Verify</a></span></li>
+                        <li><span class="cert-name">CyberOps Associate</span> <span class="cert-meta">Cisco, 12/2024 - <a href="https://www.credly.com/badges/82edfd16-8b4d-4b7d-bcfe-9841a350be37">Verify</a></span></li>
+                        <li><span class="cert-name">Junior Cybersecurity Analyst Career Path</span> <span class="cert-meta">Cisco, 10/2024 - <a href="https://www.credly.com/badges/5a38f868-f1c4-4615-97e3-6f7061669ee4">Verify</a></span></li>
+                        <li><span class="cert-name">CCNA: Introduction to Networks</span> <span class="cert-meta">Cisco, 12/2022</span></li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>Languages</h2>
+                    <p>Czech - native<br>English - B2</p>
+                </section>
+
+                <section>
+                    <h2>Interests</h2>
+                    <p>Star Wars, sci-fi, Arduino, walks with my dogs</p>
+                </section>
+            </aside>
+        </div>
+    </main>
+</body>
+</html>

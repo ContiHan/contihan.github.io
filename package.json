@@ -6,14 +6,16 @@
   "scripts": {
     "serve": "http-server -p 4173 -c-1 --silent",
     "lint": "npm run lint:html && npm run lint:css && npm run lint:js",
-    "lint:html": "htmlhint index.html 404.html",
-    "lint:css": "stylelint style.css",
-    "lint:js": "eslint script.js os-chrome.js theme-init.js",
+    "lint:html": "htmlhint index.html 404.html cv/cv.html",
+    "lint:css": "stylelint style.css cv/cv.css",
+    "lint:js": "eslint script.js os-chrome.js theme-init.js cv/build-cv.js",
     "test": "playwright test",
-    "lhci": "lhci autorun"
+    "lhci": "lhci autorun",
+    "cv": "node cv/build-cv.js"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.0",
+    "@fontsource/inter": "^5.3.0",
     "@lhci/cli": "^0.14.0",
     "@playwright/test": "^1.47.0",
     "eslint": "^9.10.0",

@@ -1,0 +1,229 @@
+/* One-page A4 CV — rendered to PDF by cv/build-cv.js (npm run cv).
+   Palette and heading font match the website's light theme. */
+@font-face {
+    font-family: 'Chakra Petch';
+    font-style: normal;
+    font-weight: 700;
+    src: url('../assets/fonts/chakra-petch-700.woff2') format('woff2');
+}
+
+@page {
+    size: a4;
+    margin: 0;
+}
+
+:root {
+    --accent: #007a80;
+    --accent-soft: #e6f2f2;
+    --ink: #1c2126;
+    --muted: #5b6570;
+    --rule: #cfe3e4;
+    --font-body: 'Inter', 'Segoe UI', 'Arial', sans-serif;
+    --font-heading: 'Chakra Petch', 'Segoe UI', 'Arial', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    background: #fff;
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 9.5pt;
+    line-height: 1.5;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+strong {
+    font-weight: 600;
+}
+
+.page {
+    width: 210mm;
+    height: 297mm;
+    display: flex;
+    flex-direction: column;
+    border-top: 3mm solid var(--accent);
+}
+
+/* ---------- Header ---------- */
+.cv-header {
+    display: flex;
+    align-items: center;
+    gap: 7mm;
+    padding: 9mm 14mm 2mm;
+}
+
+.photo {
+    width: 30mm;
+    height: 30mm;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 0.7mm solid var(--accent);
+    flex-shrink: 0;
+}
+
+h1 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 25pt;
+    line-height: 1.05;
+    letter-spacing: 0.3pt;
+}
+
+.headline {
+    margin-top: 1.5mm;
+    font-size: 11pt;
+    font-weight: 500;
+    color: var(--accent);
+}
+
+.contacts {
+    margin-top: 2.5mm;
+    font-size: 9.5pt;
+}
+
+.sep {
+    color: var(--muted);
+    margin: 0 1.5mm;
+}
+
+/* ---------- Columns ---------- */
+.columns {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 66mm;
+    min-height: 0;
+}
+
+/* Same top padding in both columns so PROFILE and SKILLS headings line up */
+.main-col {
+    padding: 6mm 8mm 10mm 14mm;
+}
+
+.side-col {
+    background: var(--accent-soft);
+    padding: 6mm 9mm 10mm 7mm;
+}
+
+section + section {
+    margin-top: 6mm;
+}
+
+h2 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 10.5pt;
+    text-transform: uppercase;
+    letter-spacing: 1.2pt;
+    color: var(--accent);
+    padding-bottom: 1mm;
+    margin-bottom: 2.2mm;
+    border-bottom: 0.3mm solid var(--rule);
+}
+
+h3 {
+    font-size: 9.5pt;
+    font-weight: 600;
+}
+
+p + p {
+    margin-top: 1.8mm;
+}
+
+ul {
+    padding-left: 4mm;
+}
+
+li + li {
+    margin-top: 1mm;
+}
+
+li::marker {
+    color: var(--accent);
+}
+
+/* ---------- Experience ---------- */
+.job + .job {
+    margin-top: 3.5mm;
+}
+
+.job-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4mm;
+}
+
+.job-head h3 {
+    font-size: 10pt;
+}
+
+.dates {
+    color: var(--muted);
+    font-size: 8.5pt;
+    white-space: nowrap;
+}
+
+.org {
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 1.2mm;
+}
+
+/* ---------- Projects ---------- */
+.project + .project {
+    margin-top: 2.5mm;
+}
+
+.project h3 a {
+    font-size: 8pt;
+    margin-left: 1.5mm;
+}
+
+.project p {
+    color: var(--ink);
+}
+
+/* ---------- Sidebar ---------- */
+.skill-group + .skill-group {
+    margin-top: 2.2mm;
+}
+
+.skill-group h3 {
+    font-size: 8.5pt;
+    margin-bottom: 0.4mm;
+}
+
+.side-col p,
+.certs {
+    font-size: 8.5pt;
+}
+
+.certs {
+    list-style: none;
+    padding-left: 0;
+}
+
+.certs li + li {
+    margin-top: 1.6mm;
+}
+
+.cert-name {
+    display: block;
+    font-weight: 600;
+}
+
+.cert-meta {
+    color: var(--muted);
+}
